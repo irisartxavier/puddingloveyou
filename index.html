@@ -250,11 +250,12 @@
     /* ================= Top Header Bar ================= */
     .top-bar {
       position: relative;
-      z-index: 15;
+      z-index: 20;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px 8px;
+      padding: 12px 18px 6px;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -263,7 +264,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--card-bg);
       color: var(--ink);
@@ -284,12 +285,12 @@
     }
 
     .title-pill .paw-badge {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1;
     }
 
     .title-pill .title-text {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.03em;
     }
@@ -298,6 +299,38 @@
       font-size: 12px;
       opacity: 0.65;
       margin-left: 2px;
+    }
+
+    /* Warmth / Purr cozy indicator sits cleanly inside top bar on desktop, and neatly below on narrow screens */
+    .warmth-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow-warm);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .warmth-track {
+      width: 88px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(214, 152, 92, 0.22);
+      overflow: hidden;
+    }
+
+    .warmth-fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F6B26B, #E67E45, #F48C8C);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .top-controls {
@@ -310,7 +343,7 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      padding: 4px;
+      padding: 3px;
       border-radius: 999px;
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
@@ -321,8 +354,8 @@
     .theme-btn {
       border: none;
       background: transparent;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       font-size: 15px;
       cursor: pointer;
@@ -343,10 +376,10 @@
       border: 1.5px solid var(--card-border);
       background: var(--card-bg);
       color: var(--ink);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -364,64 +397,25 @@
       transform: scale(0.94);
     }
 
-    /* Warmth / Purr cozy indicator (gentle, top center-ish below header) */
-    .warmth-bar-wrap {
-      position: relative;
-      z-index: 12;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      pointer-events: none;
-      margin-top: 2px;
-    }
-
-    .warmth-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 4px 14px rgba(145, 92, 46, 0.08);
-      backdrop-filter: blur(6px);
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .warmth-track {
-      width: 96px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(214, 152, 92, 0.22);
-      overflow: hidden;
-    }
-
-    .warmth-fill {
-      height: 100%;
-      width: 18%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #F6B26B, #E67E45, #F48C8C);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* ================= Main Interactive Stage ================= */
     .stage-container {
       position: relative;
       flex: 1;
+      min-height: 0;
       z-index: 8;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: min(4vh, 28px);
+      padding-top: 12px;
+      padding-bottom: min(2.5vh, 20px);
       overflow: visible;
     }
 
+    /* Aspect-locked scene constrained by BOTH viewport width and available height so characters NEVER clip into top bar */
     .scene {
       position: relative;
-      width: min(92vw, 560px);
-      height: min(56vh, 430px);
+      width: min(92vw, 540px, calc((100dvh - 220px) * 1.12));
+      aspect-ratio: 560 / 485;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -616,11 +610,11 @@
       animation: hugBreatheMan 3.2s ease-in-out infinite;
     }
 
-    /* Gentle Pet Hint badge cleanly above cat's ears */
+    /* Gentle Pet Hint badge cleanly above cat's ears, hidden while speech bubble is showing */
     .pet-hint-tag {
       position: absolute;
       left: 25%;
-      bottom: 76%;
+      bottom: 69%;
       transform: translateX(-50%);
       padding: 5px 12px;
       border-radius: 999px;
@@ -634,10 +628,11 @@
       pointer-events: none;
       box-shadow: 0 4px 12px rgba(180, 110, 50, 0.12);
       animation: gentleBob 2.4s ease-in-out infinite;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.35s ease;
     }
 
-    .pet-hint-tag.hidden {
+    .pet-hint-tag.hidden,
+    .scene.has-speech .pet-hint-tag {
       opacity: 0;
     }
 
@@ -646,52 +641,69 @@
       50% { transform: translateX(-50%) translateY(-5px); }
     }
 
-    /* ================= Speech Bubble (cleanly floating above characters!) ================= */
+    /* ================= Speech Bubble (Always from Pudding, NEVER covering the friend!) ================= */
     .speech-bubble {
       position: absolute;
-      left: 50%;
-      top: -66px;
-      transform: translateX(-50%) translateY(8px) scale(0.94);
+      left: 22%;
+      bottom: 69%;
+      transform: translateX(-58%) translateY(8px) scale(0.94);
       width: max-content;
-      max-width: min(88vw, 370px);
-      padding: 11px 18px;
-      border-radius: 22px;
+      max-width: min(44vw, 240px);
+      padding: 10px 15px;
+      border-radius: 20px;
       background: rgba(255, 253, 248, 0.96);
-      border: 1.8px solid rgba(226, 146, 74, 0.45);
-      box-shadow: 0 8px 26px rgba(145, 92, 46, 0.16);
+      border: 1.8px solid rgba(226, 146, 74, 0.48);
+      box-shadow: 0 8px 24px rgba(145, 92, 46, 0.15);
       color: #5C4028;
-      font-size: 14.5px;
+      font-size: 13.8px;
       font-weight: 500;
       line-height: 1.55;
       text-align: center;
       z-index: 26;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s ease, bottom 0.45s ease;
     }
 
     #app.theme-night .speech-bubble {
-      background: rgba(255, 249, 238, 0.95);
+      background: rgba(255, 249, 238, 0.96);
       color: #4F3824;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 212, 145, 0.25);
     }
 
     .speech-bubble.visible {
       opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
+      transform: translateX(-58%) translateY(0) scale(1);
     }
 
     .speech-bubble::after {
       content: "";
       position: absolute;
       bottom: -8px;
-      left: 44%;
-      width: 14px;
-      height: 14px;
+      left: 58%;
+      width: 13px;
+      height: 13px;
       background: inherit;
-      border-right: 1.8px solid rgba(226, 146, 74, 0.45);
-      border-bottom: 1.8px solid rgba(226, 146, 74, 0.45);
+      border-right: 1.8px solid rgba(226, 146, 74, 0.48);
+      border-bottom: 1.8px solid rgba(226, 146, 74, 0.48);
       transform: rotate(45deg);
+      transition: left 0.4s ease;
+    }
+
+    /* When hugging, Pudding is centered in the friend's arms -> bubble floats cleanly ABOVE both in the open sky! */
+    .scene.is-hugging .speech-bubble {
+      left: 50%;
+      bottom: 101%;
+      max-width: min(86vw, 330px);
+      transform: translateX(-50%) translateY(8px) scale(0.94);
+    }
+
+    .scene.is-hugging .speech-bubble.visible {
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .scene.is-hugging .speech-bubble::after {
+      left: 48%;
     }
 
     /* Floating purr / heart popups inside stage */
@@ -1177,31 +1189,99 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Mobile tweaks */
-    @media (max-width: 520px) {
+    /* Tablet / Narrow screens: place warmth pill nicely centered as second row of header */
+    @media (max-width: 780px) {
+      .warmth-pill {
+        order: 3;
+        margin: 0 auto;
+        padding: 4px 13px;
+      }
+    }
+
+    /* Mobile tweaks (phones <= 560px) */
+    @media (max-width: 560px) {
       .top-bar {
-        padding: 10px 12px 4px;
+        padding: 10px 10px 4px;
+        gap: 6px;
+        justify-content: space-between;
       }
       .title-pill {
-        padding: 6px 11px;
+        padding: 5px 10px;
+        gap: 5px;
+      }
+      .title-pill .paw-badge {
+        font-size: 14px;
       }
       .title-pill .title-text {
-        font-size: 13.5px;
+        font-size: 12.5px;
       }
-      .action-bar {
-        gap: 7px;
-        padding: 8px 10px;
+      .top-controls {
+        gap: 5px;
       }
-      .action-btn {
-        padding: 9px 12px;
+      .theme-switcher {
+        padding: 2px;
+        gap: 1px;
+      }
+      .theme-btn {
+        width: 26px;
+        height: 26px;
         font-size: 13px;
       }
-      .scene {
-        height: min(52vh, 380px);
+      .icon-btn {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
       }
-      .speech-bubble {
+      .warmth-pill {
+        font-size: 11.5px;
+        padding: 4px 12px;
+      }
+      .bottom-dock {
+        padding: 8px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 22px;
+        width: min(94vw, 350px);
+      }
+      .action-btn {
+        justify-content: center;
+        padding: 10px 8px;
         font-size: 13.5px;
-        padding: 9px 14px;
+        border-radius: 16px;
+      }
+      .scene {
+        width: min(94vw, 400px, calc((100dvh - 280px) * 1.12));
+      }
+      /* On narrow mobile screens, anchor Pudding's bubble neatly above Pudding on the left so it NEVER touches the friend's face or ear */
+      .speech-bubble {
+        left: 2%;
+        bottom: 71%;
+        transform: translateY(8px) scale(0.94);
+        max-width: min(46vw, 172px);
+        font-size: 12.5px;
+        padding: 8px 11px;
+      }
+      .speech-bubble.visible {
+        transform: translateY(0) scale(1);
+      }
+      .speech-bubble::after {
+        left: 44%;
+      }
+      .scene.is-hugging .speech-bubble {
+        left: 50%;
+        bottom: 101%;
+        max-width: min(88vw, 310px);
+        transform: translateX(-50%) translateY(8px) scale(0.94);
+      }
+      .scene.is-hugging .speech-bubble.visible {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+      .scene.is-hugging .speech-bubble::after {
+        left: 48%;
       }
     }
   </style>
@@ -1219,12 +1299,20 @@
     <!-- Floating Clickable Message Stars in Sky -->
     <div id="messageStarsLayer" aria-label="給貓貓的思念星光"></div>
 
-    <!-- Top Header -->
+    <!-- Top Header (includes Warmth Bar neatly aligned at top, never overlapping characters!) -->
     <header class="top-bar">
       <div class="title-pill" id="btnPersonalize" title="點擊可以更改貓咪的名字">
         <span class="paw-badge">🐾</span>
         <span class="title-text" id="headerTitle">給布丁的小角落</span>
         <span class="edit-hint">✎</span>
+      </div>
+
+      <div class="warmth-pill">
+        <span>🧡 呼嚕溫暖值</span>
+        <div class="warmth-track">
+          <div class="warmth-fill" id="warmthFill"></div>
+        </div>
+        <span id="warmthLabel">暖暖的</span>
       </div>
 
       <div class="top-controls">
@@ -1237,17 +1325,6 @@
         <button class="icon-btn" id="btnPhoto" title="拍張留念明信片">📷</button>
       </div>
     </header>
-
-    <!-- Cozy Purr / Warmth Indicator -->
-    <div class="warmth-bar-wrap">
-      <div class="warmth-pill">
-        <span>🧡 呼嚕溫暖值</span>
-        <div class="warmth-track">
-          <div class="warmth-fill" id="warmthFill"></div>
-        </div>
-        <span id="warmthLabel">暖暖的</span>
-      </div>
-    </div>
 
     <!-- Main Interactive Stage -->
     <main class="stage-container">
@@ -1637,9 +1714,11 @@
         if (welcomeTimer) { clearTimeout(welcomeTimer); welcomeTimer = null; }
         speechEl.textContent = text;
         speechEl.classList.add('visible');
+        sceneEl.classList.add('has-speech');
         if (speechTimer) clearTimeout(speechTimer);
         speechTimer = setTimeout(() => {
           speechEl.classList.remove('visible');
+          sceneEl.classList.remove('has-speech');
         }, duration);
       }
 
